@@ -1,23 +1,599 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="nl">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Craftly – creatieve hobbyboxen met alle materialen, een stappenplan en instructievideo. Unbox a new hobby." />
-    <meta name="theme-color" content="#fbf6ee" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Craftly · Unbox a new hobby" />
-    <meta property="og:description" content="Creatieve hobbyboxen met alle materialen, een stappenplan en een instructievideo." />
-    <meta property="og:locale" content="nl_BE" />
-    <meta name="twitter:card" content="summary" />
-    <title>Craftly · Unbox a new hobby</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craftly – Unbox a new hobby</title>
+<meta name="description" content="Craftly hobbyboxen: alle materialen, een stappenplan en een instructievideo in één doos. Ontdek een nieuwe creatieve hobby of geef er een cadeau.">
+<link rel="icon" href="assets/craftly-box.png">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-grotesque.woff2) format("woff2-variations"),url(assets/fonts/bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-style:normal;font-display:swap}
+  @font-face{font-family:"Patrick Hand";src:url(assets/fonts/patrick-hand.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  :root{
+    /* Kleuren uit het Craftly-logo */
+    --sage:#879f7e;          /* achtergrond logo */
+    --sage-soft:#e4eadc;
+    --sage-mist:#f0f3ea;
+    --sage-ink:#3d5236;
+    --forest:#26331f;        /* tekst + donkere vlakken */
+    --cream:#f7f3e6;         /* letters logo */
+    --paper:#fbf9f2;
+    --sun:#f3c46e;           /* gele streepjes logo */
+    --lilac:#b991c0;         /* bol wol */
+    --blush:#e7a2ab;         /* gum */
+    --line:rgba(38,51,31,.14);
+
+    --font-display:"Bricolage Grotesque", Georgia, serif;
+    --font-hand:"Patrick Hand", "Comic Sans MS", cursive;
+
+    --r-sm:12px; --r-md:20px; --r-lg:32px;
+    --shadow-1:0 1px 2px rgba(38,51,31,.06), 0 4px 14px rgba(38,51,31,.06);
+    --shadow-2:0 2px 4px rgba(38,51,31,.06), 0 18px 40px -12px rgba(38,51,31,.22);
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --wrap:1160px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;background:var(--paper);color:var(--forest);font-family:var(--font-display);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+  p{margin:0;text-wrap:pretty}
+  a{color:inherit}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  .hand{font-family:var(--font-hand);font-weight:400;letter-spacing:0}
+  .eyebrow{font-family:var(--font-hand);font-size:1.35rem;color:var(--sage-ink);display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:28px;height:4px;border-radius:4px;background:var(--sun)}
+  .section{padding:clamp(72px,10vw,128px) 0}
+  .section-head{max-width:720px;margin-bottom:clamp(40px,5vw,64px)}
+  .section-head h2{font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:700;margin-top:12px}
+  .section-head p{margin-top:18px;font-size:1.15rem;color:var(--sage-ink)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- Knoppen ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 1rem/1 var(--font-display);padding:16px 26px;border-radius:999px;border:2px solid transparent;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background-color .25s,box-shadow .25s,color .25s}
+  .btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+  .btn-primary{background:var(--forest);color:var(--cream)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-2)}
+  .btn-primary:active{transform:translateY(0)}
+  .btn-soon{background:transparent;color:var(--forest);border-color:var(--forest)}
+  .btn-soon:hover{background:var(--forest);color:var(--cream)}
+  .btn-soon .dot{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px rgba(243,196,110,.35)}
+  .btn-cream{background:var(--cream);color:var(--forest)}
+  .btn-cream:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
+  .btn-sm{padding:12px 18px;font-size:.92rem}
+
+  /* ---------- Navigatie ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(251,249,242,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+  .nav.scrolled{border-bottom-color:var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{width:44px;height:44px;border-radius:50%}
+  .brand .wordmark{width:104px;height:auto;border-radius:0}
+  .nav-links{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+  .nav-links a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:.98rem;color:var(--sage-ink);transition:background-color .2s,color .2s}
+  .nav-links a:hover{background:var(--sage-soft);color:var(--forest)}
+  .nav-links a:focus-visible{outline:3px solid var(--sun)}
+  .menu-btn{display:none;background:none;border:2px solid var(--forest);border-radius:999px;padding:10px 16px;font:600 .95rem var(--font-display);color:var(--forest);cursor:pointer}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:clamp(40px,6vw,80px) 0 clamp(64px,8vw,104px);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,80px);align-items:center}
+  .hero h1{font-size:clamp(2.9rem,7vw,5.6rem);font-weight:800;margin-top:18px;letter-spacing:-.035em}
+  .hero h1 .mark{position:relative;white-space:nowrap}
+  .hero h1 .mark svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.32em;overflow:visible}
+  .hero h1 .mark path{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.1s .5s var(--ease) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .hero-lead{font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--sage-ink);max-width:34em;margin-top:26px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:40px 0 0;padding:24px 0 0;border-top:1px dashed var(--line);list-style:none}
+  .hero-facts li{display:flex;align-items:baseline;gap:8px;font-size:1rem;color:var(--sage-ink)}
+  .hero-facts strong{font-family:var(--font-hand);font-weight:400;font-size:1.6rem;color:var(--forest);line-height:1}
+
+  .hero-art{position:relative;justify-self:center;width:min(100%,500px)}
+  .logo-card{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-2);transform:rotate(2.5deg);transition:transform .6s var(--ease)}
+  .hero-art:hover .logo-card{transform:rotate(0deg) scale(1.01)}
+  .logo-card img{width:100%;height:auto}
+  .tape{position:absolute;width:120px;height:34px;background:rgba(243,196,110,.75);top:-12px;left:50%;transform:translateX(-50%) rotate(-4deg);border-radius:3px;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .sparkle{position:absolute;color:var(--sun);pointer-events:none}
+  .sparkle svg{width:100%;height:100%;display:block}
+  .s1{width:34px;top:-20px;right:-8px;animation:twinkle 3.2s ease-in-out infinite}
+  .s2{width:22px;bottom:16%;left:-30px;color:var(--lilac);animation:twinkle 3.8s .8s ease-in-out infinite}
+  .s3{width:18px;bottom:-24px;right:22%;color:var(--blush);animation:twinkle 2.9s 1.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.6) rotate(25deg);opacity:.6}}
+  .hero-note{position:absolute;left:-36px;bottom:-26px;z-index:3;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 18px;box-shadow:var(--shadow-1);transform:rotate(-3deg);max-width:230px}
+  .hero-note .hand{font-size:1.3rem;line-height:1.2;display:block}
+
+
+  /* ---------- Lineup ---------- */
+  .lineup{padding:0 0 clamp(24px,4vw,48px)}
+  .lineup-fig{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-2);background:var(--sage)}
+  .lineup-fig img{width:100%;height:auto}
+  .lineup-fig figcaption{position:absolute;left:24px;right:24px;bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .lineup-fig .hand{background:var(--paper);padding:6px 16px;border-radius:999px;font-size:1.3rem;box-shadow:var(--shadow-1)}
+  .lineup-fig a{background:var(--forest);color:var(--cream);text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 18px;border-radius:999px;transition:transform .25s var(--ease)}
+  .lineup-fig a:hover{transform:translateY(-2px)}
+  .lineup-fig a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+  @media (max-width:620px){.lineup-fig figcaption{position:static;padding:14px 16px;background:var(--paper)}.lineup-fig .hand{box-shadow:none;padding:0}}
+
+  /* ---------- Hoe werkt het ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:step;list-style:none;margin:0;padding:0}
+  .step{position:relative;background:var(--cream);border-radius:var(--r-md);padding:36px 30px 34px;border:1px solid var(--line)}
+  .step-num{font-family:var(--font-hand);font-size:4.2rem;line-height:.8;color:var(--sage)}
+  .step h3{font-size:1.5rem;font-weight:700;margin-top:22px}
+  .step p{margin-top:12px;color:var(--sage-ink);font-size:1.02rem}
+  .step:not(:last-child)::after{content:"";position:absolute;top:56px;right:-22px;width:20px;height:2px;background:repeating-linear-gradient(90deg,var(--sage) 0 5px,transparent 5px 9px)}
+  .includes{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;align-items:center}
+  .includes .label{font-family:var(--font-hand);font-size:1.3rem;margin-right:6px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--sage-soft);font-size:.95rem;font-weight:500;color:var(--forest)}
+  .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage-ink)}
+
+  /* ---------- Boxen ---------- */
+  .boxes{background:var(--sage-mist);border-block:1px solid var(--line)}
+  .box-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .box-card{display:flex;flex-direction:column;background:var(--paper);border-radius:var(--r-md);border:1px solid var(--line);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+  .box-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-2)}
+  .photo{position:relative;aspect-ratio:1/1;overflow:hidden;background:#c9b48f}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .6s var(--ease)}
+  .box-card:hover .photo img{transform:scale(1.04)}
+  .box-tag{position:absolute;z-index:1;bottom:14px;left:14px;font:600 .78rem var(--font-display);letter-spacing:.06em;text-transform:uppercase;background:var(--forest);color:var(--cream);padding:6px 10px;border-radius:999px}
+  .box-body{display:flex;flex-direction:column;flex:1;padding:26px 26px 24px}
+  .box-body h3{font-size:1.65rem;font-weight:700}
+  .makes{font-family:var(--font-hand);font-size:1.3rem;color:var(--sage-ink);margin-top:4px}
+  .box-body > p{margin-top:12px;font-size:1rem;color:var(--sage-ink)}
+  .inbox{margin-top:18px}
+  .inbox h4{margin:0 0 8px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-ink);font-weight:600}
+  .inbox ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .inbox li{font-size:.88rem;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+  .box-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:24px}
+  .price{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .price small{display:block;font-size:.75rem;font-weight:500;letter-spacing:.02em;color:var(--sage-ink);margin-top:4px}
+
+  .surprise-card{background:var(--forest);color:var(--cream);border-color:transparent;position:relative;padding:34px 30px;justify-content:space-between}
+  .surprise-card:hover{transform:translateY(-6px)}
+  .surprise-card .q{font-family:var(--font-hand);font-size:9rem;line-height:.8;color:var(--sun)}
+  .surprise-card h3{font-size:1.9rem;font-weight:700;margin-top:8px}
+  .surprise-card p{margin-top:12px;color:rgba(247,243,230,.82);font-size:1.02rem}
+  .surprise-card .btn{margin-top:28px;align-self:flex-start}
+  .surprise-card .sparkle{width:26px;top:30px;right:30px;color:var(--lilac)}
+
+  /* ---------- Abonnement / los ---------- */
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .plan{border-radius:var(--r-lg);padding:clamp(32px,4vw,48px);display:flex;flex-direction:column}
+  .plan-single{background:var(--cream);border:1px solid var(--line)}
+  .plan-sub{background:var(--sage);color:var(--forest);position:relative;overflow:hidden}
+  .plan-sub::after{content:"";position:absolute;right:-80px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:rgba(247,243,230,.16)}
+  .plan .kicker{font-family:var(--font-hand);font-size:1.35rem}
+  .plan h3{font-size:clamp(1.9rem,3vw,2.5rem);font-weight:800;margin-top:6px}
+  .plan .big{font-size:3.4rem;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:22px}
+  .plan .big span{font-size:1rem;font-weight:500;letter-spacing:0;margin-left:6px}
+  .plan .freq{display:inline-block;margin-top:22px;font-family:var(--font-hand);font-size:1.7rem;line-height:1.1;background:var(--cream);padding:8px 16px;border-radius:12px;transform:rotate(-1.5deg);align-self:flex-start}
+  .plan ul{list-style:none;padding:0;margin:26px 0 32px;display:grid;gap:12px}
+  .plan li{display:flex;gap:12px;align-items:flex-start}
+  .plan li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border-radius:50%;background:var(--forest) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23f7f3e6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+  .plan .btn{margin-top:auto;align-self:flex-start;position:relative;z-index:1}
+
+  .gift{margin-top:24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;border:2px dashed var(--sage);border-radius:var(--r-lg);padding:28px 34px;background:var(--paper)}
+  .gift-icon{width:84px;height:84px;border-radius:50%;overflow:hidden;flex:none}
+  .gift h3{font-size:1.6rem;font-weight:700}
+  .gift p{color:var(--sage-ink);margin-top:6px}
+  .gift .hand{font-size:1.5rem;color:var(--sage-ink);transform:rotate(-3deg);text-align:center;line-height:1.15}
+
+  /* ---------- Duurzaam ---------- */
+  .green{background:var(--forest);color:var(--cream)}
+  .green .eyebrow{color:var(--sun)}
+  .green .section-head p{color:rgba(247,243,230,.78)}
+  .sdg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(247,243,230,.16);border-radius:var(--r-md);overflow:hidden}
+  .sdg{background:var(--forest);padding:34px 30px}
+  .sdg .tag{font-family:var(--font-hand);font-size:1.25rem;color:var(--sun)}
+  .sdg h3{font-size:1.45rem;font-weight:700;margin-top:10px}
+  .sdg p{margin-top:12px;color:rgba(247,243,230,.78);font-size:1rem}
+
+  /* ---------- Missie ---------- */
+  .mission-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(40px,6vw,96px);align-items:start}
+  .quote{font-family:var(--font-hand);font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.1;position:relative}
+  .quote::before{content:"“";position:absolute;left:-.45em;top:-.15em;color:var(--sun);font-size:1.6em}
+  .mission-text{margin-top:28px;display:grid;gap:16px;color:var(--sage-ink);font-size:1.08rem;max-width:36em}
+  .values{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+  .values li{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);font-size:1.3rem;font-weight:600}
+  .values li span{font-family:var(--font-hand);font-weight:400;font-size:1.15rem;color:var(--sage-ink)}
+  .values-title{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--sage-ink);margin-bottom:14px}
+
+  /* ---------- Footer ---------- */
+  .footer{background:var(--sage);color:var(--forest);padding:72px 0 36px;position:relative;overflow:hidden}
+  .footer-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;align-items:flex-end}
+  .footer-brand img.wm{width:min(340px,70vw);height:auto}
+  .footer-brand .hand{display:block;font-size:1.7rem;color:var(--cream);margin-top:6px}
+  .footer-cols{display:flex;gap:56px;flex-wrap:wrap}
+  .footer-cols h4{margin:0 0 10px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  .footer-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .footer-cols a{text-decoration:none}
+  .footer-cols a:hover{text-decoration:underline;text-underline-offset:3px}
+  .footer-bottom{margin-top:56px;padding-top:22px;border-top:1px solid rgba(38,51,31,.2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.92rem}
+
+  /* ---------- Melding ---------- */
+  .toast{position:fixed;left:50%;bottom:28px;z-index:100;transform:translate(-50%,24px);opacity:0;pointer-events:none;background:var(--forest);color:var(--cream);padding:14px 22px;border-radius:999px;box-shadow:var(--shadow-2);font-weight:500;display:flex;align-items:center;gap:10px;transition:opacity .3s,transform .4s var(--ease);max-width:calc(100% - 32px)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast .dot{width:8px;height:8px;border-radius:50%;background:var(--sun);flex:none}
+
+  /* ---------- Reveal ---------- */
+  .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Responsief ---------- */
+  @media (max-width:980px){
+    .hero-grid,.mission-grid{grid-template-columns:1fr}
+    .hero-art{max-width:420px;margin-top:20px}
+    .box-grid{grid-template-columns:repeat(2,1fr)}
+    .steps,.sdg-grid{grid-template-columns:1fr}
+    .step:not(:last-child)::after{display:none}
+    .plans{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .menu-btn{display:inline-block}
+    .nav-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--paper);padding:12px 16px 20px;border-bottom:1px solid var(--line)}
+    .nav.open .nav-links{display:flex}
+    .nav-links a{padding:14px 12px;font-size:1.05rem}
+    .nav-cta{display:none}
+    .gift{grid-template-columns:1fr;text-align:left;padding:26px}
+    .gift .hand{text-align:left}
+    .hero-note{position:relative;left:auto;bottom:auto;margin:-18px 0 0 16px;max-width:260px}
+  }
+  @media (max-width:620px){
+    body{font-size:17px}
+    .box-grid{grid-template-columns:1fr}
+    .surprise-card .q{font-size:6rem}
+    .hero-facts{gap:10px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .hero h1 .mark path{stroke-dashoffset:0}
+    .js .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <img src="assets/craftly-box.png" alt="">
+      <img class="wordmark" src="assets/craftly-wordmark-dark.png" alt="Craftly" width="400" height="129">
+    </a>
+    <nav aria-label="Hoofdmenu">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hoe-het-werkt">Hoe het werkt</a></li>
+        <li><a href="#boxen">De boxen</a></li>
+        <li><a href="#abonnement">Abonnement</a></li>
+        <li><a href="#duurzaam">Duurzaam</a></li>
+        <li><a href="#over-craftly">Over Craftly</a></li>
+      </ul>
+    </nav>
+    <button class="btn btn-soon btn-sm nav-cta js-soon" type="button"><span class="dot"></span>Webshop binnenkort</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Creatieve hobbyboxen</span>
+        <h1>Ontdek een <span class="mark">nieuwe hobby<svg viewBox="0 0 240 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C60 4 160 2 236 10" fill="none" stroke="#f3c46e" stroke-width="7" stroke-linecap="round"/></svg></span>. Alles zit in de doos.</h1>
+        <p class="hero-lead">Craftly brengt alle materialen, een duidelijk stappenplan en een instructievideo samen in één box. Gewoon openmaken en beginnen, ook als je nog nooit eerder zoiets gemaakt hebt.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#boxen">Bekijk de boxen</a>
+          <button class="btn btn-soon js-soon" type="button"><span class="dot"></span>Binnenkort beschikbaar</button>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>5</strong> hobbyboxen</li>
+          <li><strong>€40</strong> per box</li>
+          <li><strong>elke maand</strong> een verrassing</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="logo-card"><img src="assets/craftly-logo.png" alt="Craftly-logo: een open doos met potlood, penseel, bol wol en schaar. Unbox a new hobby." width="570" height="570"></div>
+        <span class="sparkle s1" aria-hidden="true"><svg><use href="#spark"/></svg></span>
+        <span class="sparkle s2" aria-hidden="true"><svg><use href="#spark"/></svg></span>
+        <span class="sparkle s3" aria-hidden="true"><svg><use href="#spark"/></svg></span>
+        <div class="hero-note"><span class="hand">Ook een origineel cadeau als je niet weet wat te geven.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINEUP -->
+  <section class="lineup" aria-label="De vijf Craftly-boxen">
+    <div class="wrap">
+      <figure class="lineup-fig reveal">
+        <img src="assets/craftly-boxen.jpg" alt="De vijf Craftly-boxen naast elkaar: Kinusaiga, Houtsnijden, Bloemenkralen, Mozaïek en Naaldvilten" width="1672" height="941">
+        <figcaption><span class="hand">De vijf Craftly-boxen</span><a href="#boxen">Bekijk wat erin zit</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- HOE HET WERKT -->
+  <section class="section" id="hoe-het-werkt" style="padding-top:clamp(40px,6vw,72px)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Hoe het werkt</span>
+        <h2>Van doos tot hobby in drie stappen</h2>
+        <p>Een nieuwe hobby proberen betekent vaak eerst uitzoeken wat je nodig hebt, en dan te veel materiaal kopen. Craftly maakt die eerste stap eenvoudig.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <div class="step-num">1</div>
+          <h3>Kies je box</h3>
+          <p>Kies zelf welke hobby je wilt ontdekken, of neem een abonnement en laat je elke maand verrassen.</p>
+        </li>
+        <li class="step reveal">
+          <div class="step-num">2</div>
+          <h3>Unbox</h3>
+          <p>Alles zit erin: de materialen in de juiste hoeveelheid voor je project, een stappenplan en een instructievideo.</p>
+        </li>
+        <li class="step reveal">
+          <div class="step-num">3</div>
+          <h3>Maak het</h3>
+          <p>Je hoeft zelf niets voor te bereiden. Volg de uitleg en ontdek wat je allemaal kunt maken.</p>
+        </li>
+      </ol>
+      <div class="includes reveal">
+        <span class="label hand">In elke box:</span>
+        <span class="chip">Alle materialen</span>
+        <span class="chip">Stappenplan</span>
+        <span class="chip">Instructievideo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOXEN -->
+  <section class="section boxes" id="boxen">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">De boxen</span>
+        <h2>Vijf hobby’s om te ontdekken</h2>
+        <p>Elke box is een compleet creatief project. Geen ervaring nodig.</p>
+      </div>
+
+      <div class="box-grid">
+        <article class="box-card reveal">
+          <div class="photo"><span class="box-tag">Box 1</span><img src="assets/box-kinusaiga.jpg" alt="Craftly-box Kinusaiga met een paneel van een zonnebloem in stof" width="564" height="704"></div>
+          <div class="box-body">
+            <h3>Kinusaiga</h3>
+            <div class="makes">Je maakt: een decoratief paneel</div>
+            <p>Je legt lapjes stof op de juiste vlakken, knipt ze bij en duwt de randen in de gleuven. Zo ontstaat een afbeelding, zonder te naaien.</p>
+            <div class="inbox"><h4>In de box</h4><ul><li>Voorgesneden schuimmat</li><li>Lapjes stof</li><li>Insteektool</li><li>Schaartje</li><li>Patroon</li></ul></div>
+            <div class="box-foot"><div class="price">€40</div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
+          </div>
+        </article>
+
+        <article class="box-card reveal">
+          <div class="photo"><span class="box-tag">Box 2</span><img src="assets/box-houtsnijden.jpg" alt="Craftly-box Houtsnijden met een gesneden houten uiltje en snijmessen" width="564" height="704"></div>
+          <div class="box-body">
+            <h3>Houtsnijden</h3>
+            <div class="makes">Je maakt: een gesneden beeldje</div>
+            <p>Eerst oefen je de techniek op een teststukje. Daarna snij je je eigen beeldje volgens het patroon.</p>
+            <div class="inbox"><h4>In de box</h4><ul><li>Teststukje</li><li>Patroon om te snijden</li><li>Schuurpapier</li><li>Verschillende snijmessen</li><li>Handschoenen</li></ul></div>
+            <div class="box-foot"><div class="price">€40</div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
+          </div>
+        </article>
+
+        <article class="box-card reveal">
+          <div class="photo"><span class="box-tag">Box 3</span><img src="assets/box-bloemenkralen.jpg" alt="Craftly-box Bloemenkralen met bloemen van kralen in een vaasje" width="564" height="704"></div>
+          <div class="box-body">
+            <h3>Bloemen van kralen</h3>
+            <div class="makes">Je maakt: een klein boeketje</div>
+            <p>Je rijgt en vormt de bloemblaadjes en bladeren, en bevestigt ze daarna aan de stelen.</p>
+            <div class="inbox"><h4>In de box</h4><ul><li>Kralen</li><li>Dunne rijgdraad</li><li>Stevigere stelen</li><li>Bloementape</li><li>Kniptang</li></ul></div>
+            <div class="box-foot"><div class="price">€40</div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
+          </div>
+        </article>
+
+        <article class="box-card reveal">
+          <div class="photo"><span class="box-tag">Box 4</span><img src="assets/box-mozaiek.jpg" alt="Craftly-box Mozaïek met twee mozaïekonderzetters en steentjes" width="564" height="704"></div>
+          <div class="box-body">
+            <h3>Mozaïek</h3>
+            <div class="makes">Je maakt: onderzetters</div>
+            <p>Je legt een patroon, lijmt de steentjes vast en vult na het drogen de voegen op.</p>
+            <div class="inbox"><h4>In de box</h4><ul><li>Onderzetterbodems</li><li>Voorgesneden mozaïeksteentjes</li><li>Lijm</li><li>Voegmiddel</li><li>Spateltje</li><li>Sponsje</li></ul></div>
+            <div class="box-foot"><div class="price">€40</div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
+          </div>
+        </article>
+
+        <article class="box-card reveal">
+          <div class="photo"><span class="box-tag">Box 5</span><img src="assets/box-naaldvilten.jpg" alt="Craftly-box Naaldvilten met een gevilt vosje en viltwol" width="564" height="704"></div>
+          <div class="box-body">
+            <h3>Naaldvilten</h3>
+            <div class="makes">Je maakt: een klein diertje</div>
+            <p>Door telkens opnieuw met de naald in de wol te prikken, wordt die steviger en krijgt ze de vorm die je wilt.</p>
+            <div class="inbox"><h4>In de box</h4><ul><li>Viltwol in de nodige kleuren</li><li>Viltnaalden</li><li>Prikmat</li><li>Vingerbescherming</li></ul></div>
+            <div class="box-foot"><div class="price">€40</div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
+          </div>
+        </article>
+
+        <article class="box-card surprise-card reveal">
+          <span class="sparkle" aria-hidden="true"><svg><use href="#spark"/></svg></span>
+          <div>
+            <div class="q" aria-hidden="true">?</div>
+            <h3>Of laat je verrassen</h3>
+            <p>Met een abonnement krijg je elke maand een nieuwe hobby. Welke het wordt, ontdek je pas als je de doos openmaakt.</p>
+          </div>
+          <a class="btn btn-cream" href="#abonnement">Over het abonnement</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABONNEMENT -->
+  <section class="section" id="abonnement">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Losse box of abonnement</span>
+        <h2>Zelf kiezen of verrast worden</h2>
+      </div>
+      <div class="plans">
+        <div class="plan plan-single reveal">
+          <span class="kicker hand">Losse box</span>
+          <h3>Kies je hobby</h3>
+          <div class="big">€40<span>per box</span></div>
+          <ul>
+            <li>Kies zelf uit vijf hobbyboxen</li>
+            <li>Alle materialen, een stappenplan en een instructievideo</li>
+            <li>Ideaal om één hobby uit te proberen of cadeau te geven</li>
+          </ul>
+          <button class="btn btn-soon js-soon" type="button"><span class="dot"></span>Binnenkort beschikbaar</button>
+        </div>
+        <div class="plan plan-sub reveal">
+          <span class="kicker hand">Abonnement</span>
+          <h3>Laat je verrassen</h3>
+          <span class="freq">Elke maand een nieuwe box</span>
+          <ul>
+            <li>Elke maand een nieuwe creatieve hobby bij je thuis</li>
+            <li>Welke hobby het wordt, blijft een verrassing tot je de doos opent</li>
+            <li>Ook als cadeauabonnement</li>
+          </ul>
+          <button class="btn btn-primary js-soon" type="button">Binnenkort beschikbaar</button>
+        </div>
+      </div>
+
+      <div class="gift reveal">
+        <div class="gift-icon"><img src="assets/craftly-box.png" alt=""></div>
+        <div>
+          <h3>Geen idee wat je moet geven?</h3>
+          <p>Geef een Craftly-box en laat iemand verrast worden met een nieuwe hobby. Een origineel cadeau voor een verjaardag, de feestdagen of zomaar.</p>
+        </div>
+        <div class="hand">Unbox a<br>new hobby.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DUURZAAM -->
+  <section class="section green" id="duurzaam">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Duurzaam ondernemen</span>
+        <h2>Niet meer dan je nodig hebt</h2>
+        <p>Wie een hobby wil uitproberen, koopt vaak grote verpakkingen die daarna blijven liggen. Wij doen het anders.</p>
+      </div>
+      <div class="sdg-grid reveal">
+        <div class="sdg">
+          <span class="tag">Minder verspilling</span>
+          <h3>De juiste hoeveelheid</h3>
+          <p>In elke box zit precies wat je nodig hebt voor het project. Zo blijft er geen overbodig materiaal over.</p>
+        </div>
+        <div class="sdg">
+          <span class="tag">Slimme verpakking</span>
+          <h3>Gerecycleerd waar het kan</h3>
+          <p>We beperken overbodige verpakking en kiezen waar mogelijk voor gerecycleerde en recycleerbare materialen. Hergebruik je hulpmiddelen en restjes, en sorteer de verpakking correct.</p>
+        </div>
+        <div class="sdg">
+          <span class="tag">Eerlijk werk</span>
+          <h3>Respect voor makers</h3>
+          <p>Iedereen die aan onze boxen meewerkt, wordt eerlijk behandeld en vergoed. Bij leveranciers letten we op goede arbeidsomstandigheden.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVER CRAFTLY -->
+  <section class="section" id="over-craftly">
+    <div class="wrap mission-grid">
+      <div class="reveal">
+        <span class="eyebrow">Over Craftly</span>
+        <p class="quote" style="margin-top:22px">Niemand is ooit te oud om het creatieve brein te triggeren.</p>
+        <div class="mission-text">
+          <p>Craftly helpt mensen om nieuwe hobby’s en vaardigheden te ontdekken, hun creativiteit te prikkelen en eindeloos zoeken naar een geschikt cadeau te vermijden.</p>
+          <p>We willen mensen van alle leeftijden inspireren om creatief bezig te zijn en zichzelf te ontwikkelen. Voor jong en oud, met of zonder ervaring.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="values-title">Waar we voor staan</div>
+        <ul class="values">
+          <li>Creativiteit <span>&amp; innovatie</span></li>
+          <li>Duurzaamheid <span>minder verspilling</span></li>
+          <li>Persoonlijke ontwikkeling <span>nieuwe vaardigheden</span></li>
+          <li>Plezier <span>voor jong en oud</span></li>
+          <li>Kwaliteit <span>&amp; betrouwbaarheid</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="wm" src="assets/craftly-wordmark.png" alt="Craftly" width="400" height="129">
+        <span class="hand">Unbox a new hobby.</span>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Ontdek</h4>
+          <ul>
+            <li><a href="#hoe-het-werkt">Hoe het werkt</a></li>
+            <li><a href="#boxen">De boxen</a></li>
+            <li><a href="#abonnement">Abonnement</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Craftly</h4>
+          <ul>
+            <li><a href="#duurzaam">Duurzaam</a></li>
+            <li><a href="#over-craftly">Over Craftly</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Craftly</span>
+      <span>Pelt, België</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="dot"></span><span>De webshop opent binnenkort.</span></div>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  var menuBtn=document.getElementById('menuBtn');
+  menuBtn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open);
+    menuBtn.textContent=open?'Sluiten':'Menu';
+  });
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    a.addEventListener('click',function(){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='Menu'});
+  });
+
+  var toast=document.getElementById('toast'),t;
+  document.querySelectorAll('.js-soon').forEach(function(b){
+    b.addEventListener('click',function(){
+      toast.classList.add('show');clearTimeout(t);
+      t=setTimeout(function(){toast.classList.remove('show')},2600);
+    });
+  });
+
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el,i){el.style.transitionDelay=((i%3)*80)+'ms';io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
 </html>

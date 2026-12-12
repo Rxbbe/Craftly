@@ -199,6 +199,45 @@
   .values li span{font-family:var(--font-hand);font-weight:400;font-size:1.15rem;color:var(--sage-ink)}
   .values-title{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--sage-ink);margin-bottom:14px}
 
+  /* ---------- PXL-vermelding ---------- */
+  .pxl{padding:0 0 clamp(28px,4vw,44px)}
+  .pxl-note{display:flex;gap:16px;align-items:flex-start;background:var(--cream);border:2px dashed var(--sage);border-radius:var(--r-md);padding:18px 22px;font-size:.98rem;color:var(--sage-ink)}
+  .pxl-note strong{color:var(--forest)}
+  .pxl-badge{flex:none;font:700 .74rem var(--font-display);letter-spacing:.08em;text-transform:uppercase;background:var(--forest);color:var(--cream);padding:6px 10px;border-radius:999px;margin-top:2px}
+  /* ---------- Team ---------- */
+  .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;margin:0;padding:0}
+  .member{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-md);padding:30px 26px;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+  .member:hover{transform:translateY(-6px);box-shadow:var(--shadow-2)}
+  .avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:800 1.8rem var(--font-display);letter-spacing:-.02em;color:var(--forest);background:var(--a,var(--sage-soft));box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--line)}
+  .member h3{font-size:1.45rem;font-weight:700;margin-top:24px}
+  .role{font-family:var(--font-hand);font-size:1.35rem;color:var(--sage-ink);margin-top:2px}
+  .member p{margin-top:12px;font-size:.98rem;color:var(--sage-ink)}
+  .traits{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:18px 0 0;padding:0}
+  .traits li{font-size:.85rem;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+  /* ---------- Bestellen & contact ---------- */
+  .order{background:var(--sage-mist);border-top:1px solid var(--line)}
+  .order-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+  .order-card,.contact-card{border-radius:var(--r-lg);padding:clamp(30px,4vw,44px)}
+  .order-card{background:var(--paper);border:1px solid var(--line)}
+  .order-card h3,.contact-card h3{font-size:1.8rem;font-weight:800}
+  .order-steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:18px;counter-reset:o}
+  .order-steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;counter-increment:o}
+  .order-steps li::before{content:counter(o);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sage-soft);font-family:var(--font-hand);font-size:1.6rem;line-height:1}
+  .order-steps strong{display:block;font-size:1.1rem}
+  .order-steps span{color:var(--sage-ink);font-size:.98rem}
+  .order-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px;padding-top:24px;border-top:1px dashed var(--line)}
+  .order-facts div{font-size:.9rem;color:var(--sage-ink)}
+  .order-facts b{display:block;font-family:var(--font-hand);font-weight:400;font-size:1.5rem;color:var(--forest);line-height:1.1}
+  .contact-card{background:var(--forest);color:var(--cream)}
+  .contact-card .kicker{font-family:var(--font-hand);font-size:1.35rem;color:var(--sun)}
+  .contact-list{list-style:none;margin:24px 0 30px;padding:0;display:grid;gap:4px}
+  .contact-list li{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid rgba(247,243,230,.16)}
+  .contact-list .lbl{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(247,243,230,.65);font-weight:600}
+  .contact-list a,.contact-list span.v{font-size:1.15rem;font-weight:600;text-decoration:none}
+  .contact-list a:hover{text-decoration:underline;text-underline-offset:3px}
+  .contact-card p{color:rgba(247,243,230,.8);font-size:.98rem}
+  .contact-card .btn{margin-top:22px}
+  .footer-disclaimer{margin-top:18px;font-size:.82rem;opacity:.85;max-width:60em}
   /* ---------- Footer ---------- */
   .footer{background:var(--sage);color:var(--forest);padding:72px 0 36px;position:relative;overflow:hidden}
   .footer-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;align-items:flex-end}
@@ -228,6 +267,8 @@
     .steps,.sdg-grid{grid-template-columns:1fr}
     .step:not(:last-child)::after{display:none}
     .plans{grid-template-columns:1fr}
+    .team-grid{grid-template-columns:repeat(2,1fr)}
+    .order-grid{grid-template-columns:1fr}
   }
   @media (max-width:760px){
     .menu-btn{display:inline-block}
@@ -242,6 +283,9 @@
   @media (max-width:620px){
     body{font-size:17px}
     .box-grid{grid-template-columns:1fr}
+    .team-grid{grid-template-columns:1fr}
+    .order-facts{grid-template-columns:1fr}
+    .pxl-note{flex-direction:column;gap:10px}
     .surprise-card .q{font-size:6rem}
     .hero-facts{gap:10px 20px}
   }
@@ -268,11 +312,11 @@
     </a>
     <nav aria-label="Hoofdmenu">
       <ul class="nav-links" id="navLinks">
-        <li><a href="#hoe-het-werkt">Hoe het werkt</a></li>
         <li><a href="#boxen">De boxen</a></li>
         <li><a href="#abonnement">Abonnement</a></li>
         <li><a href="#duurzaam">Duurzaam</a></li>
-        <li><a href="#over-craftly">Over Craftly</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact">Bestellen &amp; contact</a></li>
       </ul>
     </nav>
     <button class="btn btn-soon btn-sm nav-cta js-soon" type="button"><span class="dot"></span>Webshop binnenkort</button>
@@ -307,6 +351,13 @@
         <span class="sparkle s3" aria-hidden="true"><svg><use href="#spark"/></svg></span>
         <div class="hero-note"><span class="hand">Ook een origineel cadeau als je niet weet wat te geven.</span></div>
       </div>
+    </div>
+  </section>
+
+  <!-- PXL-VERMELDING -->
+  <section class="pxl" aria-label="Over deze website">
+    <div class="wrap">
+      <p class="pxl-note"><span class="pxl-badge">Studentenproject</span><span><strong>Deze website heeft betrekking op een fictieve studentenonderneming aan Hogeschool PXL (departement PXL-Green &amp; Tech)</strong>, aansluitend bij het opleidingsonderdeel Project Ondernemen Light van studenten bouw en/of elektromechanica.</span></p>
     </div>
   </section>
 
@@ -526,6 +577,85 @@
       </div>
     </div>
   </section>
+
+  <!-- TEAM -->
+  <section class="section" id="team" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Het team</span>
+        <h2>Vier oprichters, elk met een eigen taak</h2>
+        <p>Craftly is een besloten vennootschap (BV) met vier oprichters. Samen stellen we de boxen ook zelf samen, controleren we ze en pakken we ze in.</p>
+      </div>
+      <ul class="team-grid">
+        <li class="member reveal">
+          <div class="avatar" style="--a:var(--sun)" aria-hidden="true">MJ</div>
+          <h3>Maarten Janssens</h3>
+          <div class="role">Coördinatie &amp; administratie</div>
+          <p>Houdt de planning in het oog en zorgt dat alle papierwerk in orde is.</p>
+          <ul class="traits"><li>Georganiseerd</li><li>Verantwoordelijk</li><li>Communicatief</li></ul>
+        </li>
+        <li class="member reveal">
+          <div class="avatar" style="--a:var(--sage-soft)" aria-hidden="true">SC</div>
+          <h3>Senne Claes</h3>
+          <div class="role">Financiën</div>
+          <p>Beheert het budget, de prijzen en de cijfers achter elke box.</p>
+          <ul class="traits"><li>Nauwkeurig</li><li>Analytisch</li><li>Betrouwbaar</li></ul>
+        </li>
+        <li class="member reveal">
+          <div class="avatar" style="--a:var(--lilac)" aria-hidden="true">DL</div>
+          <h3>Diete Loenders</h3>
+          <div class="role">Productontwikkeling</div>
+          <p>Bedenkt en test de hobby’s en stelt de inhoud van de boxen samen.</p>
+          <ul class="traits"><li>Creatief</li><li>Nieuwsgierig</li><li>Oplossingsgericht</li></ul>
+        </li>
+        <li class="member reveal">
+          <div class="avatar" style="--a:var(--blush)" aria-hidden="true">LB</div>
+          <h3>Loek Baken</h3>
+          <div class="role">Marketing</div>
+          <p>Zorgt dat Craftly gezien wordt, op Instagram, TikTok en de webshop.</p>
+          <ul class="traits"><li>Sociaal</li><li>Enthousiast</li><li>Overtuigend</li></ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- BESTELLEN & CONTACT -->
+  <section class="section order" id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Bestellen &amp; contact</span>
+        <h2>Zo kom je aan je Craftly-box</h2>
+        <p>Je bestelt online via onze webshop. Vragen over een box, een cadeau of je abonnement? Stuur ons gerust een bericht.</p>
+      </div>
+      <div class="order-grid">
+        <div class="order-card reveal">
+          <h3>Bestellen in vier stappen</h3>
+          <ol class="order-steps">
+            <li><div><strong>Kies je box of abonnement</strong><span>Een losse box naar keuze, of een abonnement waarmee je elke keer verrast wordt.</span></div></li>
+            <li><div><strong>Bestel in de webshop</strong><span>Vul je gegevens in. Is het een cadeau? Geef dan het adres van de ontvanger op.</span></div></li>
+            <li><div><strong>Betaal online</strong><span>Je betaalt veilig online en krijgt meteen een bevestiging per e-mail.</span></div></li>
+            <li><div><strong>Wij pakken in en verzenden</strong><span>We stellen je box zelf samen in Pelt en verzenden hem met PostNL.</span></div></li>
+          </ol>
+          <div class="order-facts">
+            <div><b>€40</b>per box, alles inbegrepen</div>
+            <div><b>BE &amp; NL</b>levering in België en Nederland</div>
+            <div><b>PostNL</b>veilig bij je thuis</div>
+          </div>
+        </div>
+        <div class="contact-card reveal">
+          <span class="kicker">Contact</span>
+          <h3>Vragen? Laat het ons weten</h3>
+          <ul class="contact-list">
+            <li><span class="lbl">E-mail</span><a href="mailto:info@craftly.be">info@craftly.be</a></li>
+            <li><span class="lbl">Adres</span><span class="v">Craftly BV, Pelt, België</span></li>
+            <li><span class="lbl">Volg ons</span><span class="v">@craftly op Instagram &amp; TikTok</span></li>
+          </ul>
+          <p>We antwoorden zo snel mogelijk, meestal binnen twee werkdagen.</p>
+          <a class="btn btn-cream" href="mailto:info@craftly.be?subject=Vraag%20over%20Craftly">Stuur een e-mail</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -549,6 +679,8 @@
           <ul>
             <li><a href="#duurzaam">Duurzaam</a></li>
             <li><a href="#over-craftly">Over Craftly</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Bestellen &amp; contact</a></li>
           </ul>
         </div>
       </div>
@@ -557,6 +689,7 @@
       <span>© 2026 Craftly</span>
       <span>Pelt, België</span>
     </div>
+    <p class="footer-disclaimer">Deze website heeft betrekking op een fictieve studentenonderneming aan Hogeschool PXL (departement PXL-Green &amp; Tech), aansluitend bij het opleidingsonderdeel Project Ondernemen Light van studenten bouw en/of elektromechanica.</p>
   </div>
 </footer>
 

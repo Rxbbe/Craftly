@@ -214,7 +214,8 @@
   .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;margin:0;padding:0}
   .member{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-md);padding:30px 26px;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
   .member:hover{transform:translateY(-6px);box-shadow:var(--shadow-2)}
-  .avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:800 1.8rem var(--font-display);letter-spacing:-.02em;color:var(--forest);background:var(--a,var(--sage-soft));box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--line)}
+  .avatar{width:112px;height:112px;overflow:hidden;border-radius:50%;display:grid;place-items:center;font:800 1.8rem var(--font-display);letter-spacing:-.02em;color:var(--forest);background:var(--a,var(--sage-soft));box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--line)}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
   .member h3{font-size:1.45rem;font-weight:700;margin-top:24px}
   .role{font-family:var(--font-hand);font-size:1.35rem;color:var(--sage-ink);margin-top:2px}
   .member p{margin-top:12px;font-size:.98rem;color:var(--sage-ink)}
@@ -595,28 +596,28 @@
       </div>
       <ul class="team-grid">
         <li class="member reveal">
-          <div class="avatar" style="--a:var(--sun)" aria-hidden="true">MJ</div>
+          <div class="avatar"><img src="assets/team/team-maarten.jpg" alt="Foto van Maarten Janssens" width="400" height="400" loading="lazy"></div>
           <h3>Maarten Janssens</h3>
           <div class="role">Coördinatie &amp; administratie</div>
           <p>Houdt de planning in het oog en zorgt dat alle papierwerk in orde is.</p>
           <ul class="traits"><li>Georganiseerd</li><li>Verantwoordelijk</li><li>Communicatief</li></ul>
         </li>
         <li class="member reveal">
-          <div class="avatar" style="--a:var(--sage-soft)" aria-hidden="true">SC</div>
+          <div class="avatar"><img src="assets/team/team-senne.jpg" alt="Foto van Senne Claes" width="400" height="400" loading="lazy"></div>
           <h3>Senne Claes</h3>
           <div class="role">Financiën</div>
           <p>Beheert het budget, de prijzen en de cijfers achter elke box.</p>
           <ul class="traits"><li>Nauwkeurig</li><li>Analytisch</li><li>Betrouwbaar</li></ul>
         </li>
         <li class="member reveal">
-          <div class="avatar" style="--a:var(--lilac)" aria-hidden="true">DL</div>
+          <div class="avatar"><img src="assets/team/team-diete.jpg" alt="Foto van Diete Loenders" width="400" height="400" loading="lazy"></div>
           <h3>Diete Loenders</h3>
           <div class="role">Productontwikkeling</div>
           <p>Bedenkt en test de hobby’s en stelt de inhoud van de boxen samen.</p>
           <ul class="traits"><li>Creatief</li><li>Nieuwsgierig</li><li>Oplossingsgericht</li></ul>
         </li>
         <li class="member reveal">
-          <div class="avatar" style="--a:var(--blush)" aria-hidden="true">LB</div>
+          <div class="avatar"><img src="assets/team/team-loek.jpg" alt="Foto van Loek Baken" width="400" height="400" loading="lazy"></div>
           <h3>Loek Baken</h3>
           <div class="role">Marketing</div>
           <p>Zorgt dat Craftly gezien wordt, op Instagram, TikTok en de webshop.</p>

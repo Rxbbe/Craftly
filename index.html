@@ -137,6 +137,10 @@
   .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .6s var(--ease)}
   .box-card:hover .photo img{transform:scale(1.04)}
   .box-tag{position:absolute;z-index:1;bottom:14px;left:14px;font:600 .78rem var(--font-display);letter-spacing:.06em;text-transform:uppercase;background:var(--forest);color:var(--cream);padding:6px 10px;border-radius:999px}
+  .makes-thumb{position:absolute;z-index:1;right:14px;bottom:14px;width:34%;margin:0;background:#0d0d0d;border:4px solid var(--paper);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-2);transform:rotate(3deg);transition:transform .35s var(--ease)}
+  .box-card:hover .makes-thumb{transform:rotate(0) scale(1.06)}
+  .photo .makes-thumb img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%;transform:none}
+  .makes-thumb figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 6px 5px;font-family:var(--font-hand);font-size:.95rem;line-height:1;text-align:center;color:var(--cream);background:linear-gradient(transparent,rgba(0,0,0,.75))}
   .box-body{display:flex;flex-direction:column;flex:1;padding:26px 26px 24px}
   .box-body h3{font-size:1.65rem;font-weight:700}
   .makes{font-family:var(--font-hand);font-size:1.3rem;color:var(--sage-ink);margin-top:4px}
@@ -423,7 +427,7 @@
 
       <div class="box-grid">
         <article class="box-card reveal">
-          <div class="photo"><span class="box-tag">Box 1</span><img src="assets/box-kinusaiga.jpg" alt="Craftly-box Kinusaiga met een paneel van een zonnebloem in stof" width="564" height="704"></div>
+          <div class="photo"><span class="box-tag">Box 1</span><img src="assets/box-kinusaiga.jpg" alt="Craftly-box Kinusaiga met een paneel van een zonnebloem in stof" width="564" height="704"><figure class="makes-thumb"><img src="assets/maak-kinusaiga.jpg" alt="Afgewerkt kinusaiga-paneel met een zon boven heuvels" width="320" height="320" loading="lazy"><figcaption>Dit maak je</figcaption></figure></div>
           <div class="box-body">
             <h3>Kinusaiga</h3>
             <div class="makes">Je maakt: een decoratief paneel</div>
@@ -434,7 +438,7 @@
         </article>
 
         <article class="box-card reveal">
-          <div class="photo"><span class="box-tag">Box 2</span><img src="assets/box-houtsnijden.jpg" alt="Craftly-box Houtsnijden met een gesneden houten uiltje en snijmessen" width="564" height="704"></div>
+          <div class="photo"><span class="box-tag">Box 2</span><img src="assets/box-houtsnijden.jpg" alt="Craftly-box Houtsnijden met een gesneden houten uiltje en snijmessen" width="564" height="704"><figure class="makes-thumb"><img src="assets/maak-houtsnijden.jpg" alt="Een gesneden walvisje in hout" width="320" height="320" loading="lazy"><figcaption>Dit maak je</figcaption></figure></div>
           <div class="box-body">
             <h3>Houtsnijden</h3>
             <div class="makes">Je maakt: een gesneden beeldje</div>
@@ -445,7 +449,7 @@
         </article>
 
         <article class="box-card reveal">
-          <div class="photo"><span class="box-tag">Box 3</span><img src="assets/box-bloemenkralen.jpg" alt="Craftly-box Bloemenkralen met bloemen van kralen in een vaasje" width="564" height="704"></div>
+          <div class="photo"><span class="box-tag">Box 3</span><img src="assets/box-bloemenkralen.jpg" alt="Craftly-box Bloemenkralen met bloemen van kralen in een vaasje" width="564" height="704"><figure class="makes-thumb"><img src="assets/maak-bloemenkralen.jpg" alt="Een boeketje bloemen van kralen" width="320" height="320" loading="lazy"><figcaption>Dit maak je</figcaption></figure></div>
           <div class="box-body">
             <h3>Bloemen van kralen</h3>
             <div class="makes">Je maakt: een klein boeketje</div>
@@ -456,7 +460,7 @@
         </article>
 
         <article class="box-card reveal">
-          <div class="photo"><span class="box-tag">Box 4</span><img src="assets/box-mozaiek.jpg" alt="Craftly-box Mozaïek met twee mozaïekonderzetters en steentjes" width="564" height="704"></div>
+          <div class="photo"><span class="box-tag">Box 4</span><img src="assets/box-mozaiek.jpg" alt="Craftly-box Mozaïek met twee mozaïekonderzetters en steentjes" width="564" height="704"><figure class="makes-thumb"><img src="assets/maak-mozaiek.jpg" alt="Twee mozaïekonderzetters" width="320" height="320" loading="lazy"><figcaption>Dit maak je</figcaption></figure></div>
           <div class="box-body">
             <h3>Mozaïek</h3>
             <div class="makes">Je maakt: onderzetters</div>
@@ -467,7 +471,7 @@
         </article>
 
         <article class="box-card reveal">
-          <div class="photo"><span class="box-tag">Box 5</span><img src="assets/box-naaldvilten.jpg" alt="Craftly-box Naaldvilten met een gevilt vosje en viltwol" width="564" height="704"></div>
+          <div class="photo"><span class="box-tag">Box 5</span><img src="assets/box-naaldvilten.jpg" alt="Craftly-box Naaldvilten met een gevilt vosje en viltwol" width="564" height="704"><figure class="makes-thumb"><img src="assets/maak-naaldvilten.jpg" alt="Een vosje van naaldvilt" width="320" height="320" loading="lazy"><figcaption>Dit maak je</figcaption></figure></div>
           <div class="box-body">
             <h3>Naaldvilten</h3>
             <div class="makes">Je maakt: een klein diertje</div>

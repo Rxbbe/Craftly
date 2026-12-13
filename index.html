@@ -57,7 +57,7 @@
   .btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-2)}
   .btn-primary:active{transform:translateY(0)}
   .btn-soon{background:transparent;color:var(--forest);border-color:var(--forest)}
-  .btn-soon:hover{background:var(--forest);color:var(--cream)}
+  .btn-soon:hover{background:var(--forest);color:var(--cream);align-self:flex-start}
   .btn-soon .dot{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px rgba(243,196,110,.35)}
   .btn-cream{background:var(--cream);color:var(--forest)}
   .btn-cream:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
@@ -148,6 +148,11 @@
   .box-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:24px}
   .price{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1}
   .price small{display:block;font-size:.75rem;font-weight:500;letter-spacing:.02em;color:var(--sage-ink);margin-top:4px}
+  .was{text-decoration:line-through;text-decoration-thickness:2px;color:var(--sage-ink);font-weight:500;opacity:.75}
+  .price .was{display:block;font-size:.95rem;margin-bottom:4px}
+  .plan .big .was{display:inline;font-size:1.4rem;margin:0 8px 0 0;letter-spacing:0}
+  .launch{display:inline-block;margin-top:10px;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--forest);color:var(--cream);align-self:flex-start}
+  .plan .big{white-space:nowrap}
 
   .surprise-card{background:var(--forest);color:var(--cream);border-color:transparent;position:relative;padding:34px 30px;justify-content:space-between}
   .surprise-card:hover{transform:translateY(-6px)}
@@ -167,6 +172,7 @@
   .plan h3{font-size:clamp(1.9rem,3vw,2.5rem);font-weight:800;margin-top:6px}
   .plan .big{font-size:3.4rem;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:22px}
   .plan .big span{font-size:1rem;font-weight:500;letter-spacing:0;margin-left:6px}
+  @media (max-width:420px){.plan .big{font-size:2.6rem}.plan .big .was{font-size:1.1rem}}
   .plan .freq{display:inline-block;margin-top:22px;font-family:var(--font-hand);font-size:1.7rem;line-height:1.1;background:var(--cream);padding:8px 16px;border-radius:12px;transform:rotate(-1.5deg);align-self:flex-start}
   .plan ul{list-style:none;padding:0;margin:26px 0 32px;display:grid;gap:12px}
   .plan li{display:flex;gap:12px;align-items:flex-start}
@@ -339,7 +345,7 @@
         </div>
         <ul class="hero-facts">
           <li><strong>5</strong> hobbyboxen</li>
-          <li><strong>€40</strong> per box</li>
+          <li><strong>€34,99</strong> per box <s class="was">€44,99</s></li>
           <li><strong>elke maand</strong> een verrassing</li>
         </ul>
       </div>
@@ -422,7 +428,7 @@
             <div class="makes">Je maakt: een decoratief paneel</div>
             <p>Je legt lapjes stof op de juiste vlakken, knipt ze bij en duwt de randen in de gleuven. Zo ontstaat een afbeelding, zonder te naaien.</p>
             <div class="inbox"><h4>In de box</h4><ul><li>Voorgesneden schuimmat</li><li>Lapjes stof</li><li>Insteektool</li><li>Schaartje</li><li>Patroon</li></ul></div>
-            <div class="box-foot"><div class="price">€40</div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
+            <div class="box-foot"><div class="price"><s class="was" aria-label="Normale prijs €44,99">€44,99</s>€34,99<small>lanceringsprijs</small></div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
           </div>
         </article>
 
@@ -433,7 +439,7 @@
             <div class="makes">Je maakt: een gesneden beeldje</div>
             <p>Eerst oefen je de techniek op een teststukje. Daarna snij je je eigen beeldje volgens het patroon.</p>
             <div class="inbox"><h4>In de box</h4><ul><li>Teststukje</li><li>Patroon om te snijden</li><li>Schuurpapier</li><li>Verschillende snijmessen</li><li>Handschoenen</li></ul></div>
-            <div class="box-foot"><div class="price">€40</div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
+            <div class="box-foot"><div class="price"><s class="was" aria-label="Normale prijs €44,99">€44,99</s>€34,99<small>lanceringsprijs</small></div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
           </div>
         </article>
 
@@ -444,7 +450,7 @@
             <div class="makes">Je maakt: een klein boeketje</div>
             <p>Je rijgt en vormt de bloemblaadjes en bladeren, en bevestigt ze daarna aan de stelen.</p>
             <div class="inbox"><h4>In de box</h4><ul><li>Kralen</li><li>Dunne rijgdraad</li><li>Stevigere stelen</li><li>Bloementape</li><li>Kniptang</li></ul></div>
-            <div class="box-foot"><div class="price">€40</div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
+            <div class="box-foot"><div class="price"><s class="was" aria-label="Normale prijs €44,99">€44,99</s>€34,99<small>lanceringsprijs</small></div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
           </div>
         </article>
 
@@ -455,7 +461,7 @@
             <div class="makes">Je maakt: onderzetters</div>
             <p>Je legt een patroon, lijmt de steentjes vast en vult na het drogen de voegen op.</p>
             <div class="inbox"><h4>In de box</h4><ul><li>Onderzetterbodems</li><li>Voorgesneden mozaïeksteentjes</li><li>Lijm</li><li>Voegmiddel</li><li>Spateltje</li><li>Sponsje</li></ul></div>
-            <div class="box-foot"><div class="price">€40</div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
+            <div class="box-foot"><div class="price"><s class="was" aria-label="Normale prijs €44,99">€44,99</s>€34,99<small>lanceringsprijs</small></div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
           </div>
         </article>
 
@@ -466,7 +472,7 @@
             <div class="makes">Je maakt: een klein diertje</div>
             <p>Door telkens opnieuw met de naald in de wol te prikken, wordt die steviger en krijgt ze de vorm die je wilt.</p>
             <div class="inbox"><h4>In de box</h4><ul><li>Viltwol in de nodige kleuren</li><li>Viltnaalden</li><li>Prikmat</li><li>Vingerbescherming</li></ul></div>
-            <div class="box-foot"><div class="price">€40</div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
+            <div class="box-foot"><div class="price"><s class="was" aria-label="Normale prijs €44,99">€44,99</s>€34,99<small>lanceringsprijs</small></div><button class="btn btn-soon btn-sm js-soon" type="button"><span class="dot"></span>Binnenkort</button></div>
           </div>
         </article>
 
@@ -494,7 +500,8 @@
         <div class="plan plan-single reveal">
           <span class="kicker hand">Losse box</span>
           <h3>Kies je hobby</h3>
-          <div class="big">€40<span>per box</span></div>
+          <div class="big"><s class="was" aria-label="Normale prijs €44,99">€44,99</s>€34,99<span>per box</span></div>
+          <span class="launch">Lanceringsprijs</span>
           <ul>
             <li>Kies zelf uit vijf hobbyboxen</li>
             <li>Alle materialen, een stappenplan en een instructievideo</li>
@@ -637,7 +644,7 @@
             <li><div><strong>Wij pakken in en verzenden</strong><span>We stellen je box zelf samen in Pelt en verzenden hem met PostNL.</span></div></li>
           </ol>
           <div class="order-facts">
-            <div><b>€40</b>per box, alles inbegrepen</div>
+            <div><b>€34,99</b>per box, alles inbegrepen<br>lanceringsprijs, normaal €44,99</div>
             <div><b>BE &amp; NL</b>levering in België en Nederland</div>
             <div><b>PostNL</b>veilig bij je thuis</div>
           </div>
